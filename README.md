@@ -22,7 +22,7 @@ A Claude skill that builds your daily work log from **Outlook** and **Microsoft 
 ## Repository structure
 
 ```
-daily-work-log-skill/
+daily-work-log-maxima/
 ├── README.md
 └── daily-work-log/
     └── SKILL.md
@@ -34,7 +34,8 @@ daily-work-log-skill/
 
 1. Zip the `daily-work-log` folder (the folder that contains `SKILL.md`):
    ```bash
-   cd daily-work-log-skill
+   git clone git@github-personal:mohammad-rasoul/daily-work-log-maxima.git
+   cd daily-work-log-maxima
    zip -r daily-work-log.zip daily-work-log
    ```
 2. In Claude, open **Settings → Capabilities → Skills** (location may vary).
@@ -44,16 +45,16 @@ daily-work-log-skill/
 ### Option 2 — Claude Code (personal, all projects)
 
 ```bash
-git clone <your-repo-url> daily-work-log-skill
+git clone git@github-personal:mohammad-rasoul/daily-work-log-maxima.git
 mkdir -p ~/.claude/skills
-cp -r daily-work-log-skill/daily-work-log ~/.claude/skills/
+cp -r daily-work-log-maxima/daily-work-log ~/.claude/skills/
 ```
 
 ### Option 3 — Claude Code (one project only)
 
 ```bash
 mkdir -p .claude/skills
-cp -r daily-work-log-skill/daily-work-log .claude/skills/
+cp -r /path/to/daily-work-log-maxima/daily-work-log .claude/skills/
 ```
 
 Restart Claude Code after installing.
@@ -83,14 +84,19 @@ Edit `daily-work-log/SKILL.md`:
 - **Workweek / hours** — change "Sunday–Thursday, 8h per day".
 - **Start time** — change "Start times from 09:00".
 
-## Push to GitHub
+## Repository
+
+- GitHub: https://github.com/mohammad-rasoul/daily-work-log-maxima
+- SSH (personal key alias): `git@github-personal:mohammad-rasoul/daily-work-log-maxima.git`
+
+### Update the skill
 
 ```bash
-cd daily-work-log-skill
-git init
+cd daily-work-log-maxima
+# edit daily-work-log/SKILL.md
 git add .
-git commit -m "Add daily-work-log Claude skill"
-git branch -M main
-git remote add origin https://github.com/<your-user>/daily-work-log-skill.git
-git push -u origin main
+git commit -m "Update daily-work-log skill"
+git push
 ```
+
+Then re-install it (re-upload the zip in the Claude app, or re-copy the folder for Claude Code).
